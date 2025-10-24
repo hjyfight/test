@@ -1,6 +1,7 @@
 # Ultralytics YOLOv5 🚀, AGPL-3.0 license
 """Experimental modules."""
 
+import inspect
 import math
 
 import numpy as np
@@ -93,9 +94,19 @@ def attempt_load(weights, device=None, inplace=True, fuse=True):
     """
     from models.yolo import Detect, Model
 
+    try:
+        from torch.serialization import add_safe_globals
+    except ImportError:
+        add_safe_globals = None
+    if add_safe_globals is not None:
+        add_safe_globals([Model, Detect])
+
     model = Ensemble()
     for w in weights if isinstance(weights, list) else [weights]:
-        ckpt = torch.load(attempt_download(w), map_location="cpu")  # load
+        load_kwargs = {"map_location": "cpu"}
+        if "weights_only" in inspect.signature(torch.load).parameters:
+            load_kwargs["weights_only"] = False
+        ckpt = torch.load(attempt_download(w), **load_kwargs)  # load
         ckpt = (ckpt.get("ema") or ckpt["model"]).to(device).float()  # FP32 model
 
         # Model compatibility updates
