@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Logs and outputs
+runs/
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
