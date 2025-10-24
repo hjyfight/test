@@ -4,7 +4,11 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv-cascade-rcnn/
 venv/
+
+# Generated artifacts
+artifacts/
 
 # Logs and outputs
 runs/
